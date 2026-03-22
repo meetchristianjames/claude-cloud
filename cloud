@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solutions Cloud Architect Portfolio – Marketing Intelligence Systems</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0c0a;
+    --ink2: #3a3832;
+    --ink3: #7a776e;
+    --paper: #faf8f4;
+    --surface: #f3f0ea;
+    --surface2: #e8e4db;
+    --gold: #b8862a;
+    --gold-light: #f5ecd4;
+    --gold-mid: #d4a848;
+    --teal: #1a6b5e;
+    --teal-light: #d4ede8;
+    --teal-mid: #2a9a87;
+    --coral: #c0452a;
+    --coral-light: #f5ddd8;
+    --blue: #1e4fa0;
+    --blue-light: #dce8fa;
+    --purple: #5a3a9e;
+    --purple-light: #ede5fa;
+    --border: rgba(13,12,10,0.10);
+    --border2: rgba(13,12,10,0.06);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ─────────────────────────────── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 60px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(184,134,42,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 380px; height: 380px;
+    border: 1px solid rgba(184,134,42,0.2);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .header-inner { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
+  .header-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-mid);
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .header-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold-mid); }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    color: #faf8f4;
+  }
+  h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold-mid);
+  }
+  .header-desc {
+    max-width: 560px;
+    color: rgba(250,248,244,0.62);
+    font-size: 15px;
+    line-height: 1.75;
+    margin-bottom: 40px;
+  }
+  .header-meta {
+    display: flex; flex-wrap: wrap; gap: 12px;
+  }
+  .meta-pill {
+    background: rgba(250,248,244,0.07);
+    border: 1px solid rgba(250,248,244,0.12);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: rgba(250,248,244,0.70);
+    letter-spacing: 0.04em;
+  }
+  .meta-pill span { color: var(--gold-mid); font-weight: 500; margin-right: 4px; }
+
+  /* ── NAV ───────────────────────────────── */
+  nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-inner {
+    max-width: 1000px; margin: 0 auto;
+    padding: 0 60px;
+    display: flex; gap: 0; overflow-x: auto;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-item {
+    white-space: nowrap;
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink3);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-item:hover { color: var(--ink); border-color: var(--gold); }
+  .nav-item.active { color: var(--ink); border-color: var(--gold); }
+
+  /* ── MAIN ──────────────────────────────── */
+  main { max-width: 1000px; margin: 0 auto; padding: 0 60px; }
+
+  /* ── SECTION ───────────────────────────── */
+  .project-section {
+    padding: 80px 0 64px;
+    border-bottom: 1px solid var(--border);
+  }
+  .project-section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px 32px;
+    align-items: start;
+    margin-bottom: 52px;
+  }
+  .project-number {
+    font-family: 'Fraunces', serif;
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--surface2);
+    user-select: none;
+    margin-top: -8px;
+  }
+  .section-title-block { padding-top: 4px; }
+  .project-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .tag-dot { width: 6px; height: 6px; border-radius: 50%; }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .project-subtitle {
+    font-size: 14px;
+    color: var(--ink3);
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+  }
+
+  /* ── PROBLEM / SOLUTION CARDS ─────────── */
+  .ps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .ps-card {
+    border-radius: 12px;
+    padding: 24px 28px;
+    border: 1px solid var(--border);
+  }
+  .ps-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .ps-label::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: 0.2; }
+  .ps-card p { font-size: 14px; line-height: 1.7; color: var(--ink2); }
+  .problem-card { background: var(--surface); }
+  .problem-card .ps-label { color: var(--coral); }
+  .solution-card { background: var(--teal-light); }
+  .solution-card .ps-label { color: var(--teal); }
+
+  /* ── RESPONSIBILITY BAND ──────────────── */
+  .responsibility-band {
+    background: var(--gold-light);
+    border: 1px solid rgba(184,134,42,0.2);
+    border-radius: 10px;
+    padding: 18px 24px;
+    margin-bottom: 32px;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .resp-icon { font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+  .resp-content { }
+  .resp-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 4px; }
+  .resp-text { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+
+  /* ── TOOLS ───────────────────────────── */
+  .tools-section { margin-bottom: 36px; }
+  .tools-heading {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--ink3);
+    margin-bottom: 14px;
+  }
+  .tools-grid {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .tool-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    letter-spacing: 0.01em;
+  }
+  .tool-chip .chip-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+
+  /* tool category colors */
+  .chip-stream  { background: #e8f4fd; border-color: #b5d4f4; color: #0c447c; }
+  .chip-stream .chip-dot { background: #378add; }
+  .chip-ml     { background: var(--purple-light); border-color: rgba(90,58,158,0.2); color: var(--purple); }
+  .chip-ml .chip-dot { background: var(--purple); }
+  .chip-infra  { background: var(--surface); border-color: var(--border); color: var(--ink2); }
+  .chip-infra .chip-dot { background: var(--ink3); }
+  .chip-data   { background: var(--teal-light); border-color: rgba(26,107,94,0.2); color: var(--teal); }
+  .chip-data .chip-dot { background: var(--teal); }
+  .chip-ai     { background: var(--gold-light); border-color: rgba(184,134,42,0.2); color: var(--gold); }
+  .chip-ai .chip-dot { background: var(--gold); }
+  .chip-obs    { background: var(--coral-light); border-color: rgba(192,69,42,0.2); color: var(--coral); }
+  .chip-obs .chip-dot { background: var(--coral); }
+
+  /* ── ARCHITECTURE DIAGRAM ─────────────── */
+  .diagram-section { margin-bottom: 0; }
+  .diagram-heading {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--ink3);
+    margin-bottom: 16px;
+  }
+  .diagram-wrap {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    overflow-x: auto;
+  }
+  .diagram-wrap svg { display: block; }
+
+  /* ── METRICS ROW ──────────────────────── */
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .metric-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    text-align: center;
+  }
+  .metric-value {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 4px;
+  }
+  .metric-label { font-size: 12px; color: var(--ink3); }
+
+  /* ── FOOTER ───────────────────────────── */
+  footer {
+    background: var(--ink);
+    color: rgba(250,248,244,0.5);
+    padding: 48px 60px;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 40px;
+  }
+  footer strong { color: var(--gold-mid); font-weight: 500; }
+
+  /* ── RESPONSIVE ───────────────────────── */
+  @media (max-width: 720px) {
+    header, main, footer { padding-left: 24px; padding-right: 24px; }
+    .nav-inner { padding: 0 24px; }
+    .ps-grid { grid-template-columns: 1fr; }
+    .metrics-row { grid-template-columns: 1fr 1fr; }
+    .section-header { grid-template-columns: 1fr; gap: 8px; }
+    .project-number { font-size: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     HEADER
+════════════════════════════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="header-eyebrow">Solutions Cloud Architect · Marketing Intelligence</div>
+    <h1>Cloud Architecture<br><em>Portfolio</em></h1>
+    <p class="header-desc">
+      A curated collection of production-grade cloud architectures designed for modern marketing platforms — spanning real-time personalization, AI-driven outreach, and full-stack observability.
+    </p>
+    <div class="header-meta">
+      <div class="meta-pill"><span>Focus</span> Event-Driven &amp; Streaming Systems</div>
+      <div class="meta-pill"><span>Cloud</span> AWS · GCP · Azure</div>
+      <div class="meta-pill"><span>Domain</span> MarTech · AdTech · AI Pipelines</div>
+      <div class="meta-pill"><span>Role</span> Solutions Architect</div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-item active" href="#p1">01 · E-Commerce Personalization</a>
+    <a class="nav-item" href="#p2">02 · Content Personalization Engine</a>
+    <a class="nav-item" href="#p3">03 · AI Sales Outreach Pipeline</a>
+    <a class="nav-item" href="#p4">04 · Observability Dashboard</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 1
+════════════════════════════════════════════════ -->
+<section class="project-section" id="p1">
+  <div class="section-header">
+    <div class="project-number">01</div>
+    <div class="section-title-block">
+      <div class="project-tag" style="color: var(--blue);">
+        <span class="tag-dot" style="background:var(--blue)"></span>
+        Real-Time · E-Commerce · ML
+      </div>
+      <h2>Real-Time E-Commerce<br>Personalization Engine</h2>
+      <p class="project-subtitle">Inspired by Boom AI — event-driven architecture for dynamic product recommendations</p>
+    </div>
+  </div>
+
+  <div class="ps-grid">
+    <div class="ps-card problem-card">
+      <div class="ps-label">Problem</div>
+      <p>E-commerce platforms relying on batch-computed recommendations deliver stale, irrelevant suggestions that fail to reflect real-time browsing context, cart state, or in-session intent signals — resulting in low click-through rates and abandoned sessions.</p>
+    </div>
+    <div class="ps-card solution-card">
+      <div class="ps-label">Solution</div>
+      <p>An event-driven streaming pipeline ingests clickstream, cart, and purchase events in real time, feeds a low-latency feature store updated per-session, and serves ML-ranked product recommendations and dynamic chat experiences via edge-deployed inference endpoints.</p>
+    </div>
+  </div>
+
+  <div class="responsibility-band">
+    <div class="resp-icon">◈</div>
+    <div class="resp-content">
+      <div class="resp-label">Architect Responsibilities</div>
+      <div class="resp-text">Designed end-to-end streaming topology on AWS (Kinesis → Lambda → DynamoDB); selected and tuned the feature store (Tecton on SageMaker Feature Store); defined ML model serving strategy using SageMaker Real-Time Inference with A/B traffic splitting; established data contracts between frontend event producers and backend consumers; authored CDK infrastructure-as-code and runbooks for on-call teams.</div>
+    </div>
+  </div>
+
+  <div class="metrics-row">
+    <div class="metric-card"><div class="metric-value" style="color:var(--blue);">&lt;80ms</div><div class="metric-label">P99 recommendation latency</div></div>
+    <div class="metric-card"><div class="metric-value" style="color:var(--teal);">+34%</div><div class="metric-label">Click-through rate lift</div></div>
+    <div class="metric-card"><div class="metric-value" style="color:var(--gold);">10M+</div><div class="metric-label">Events processed / day</div></div>
+  </div>
+
+  <div class="tools-section">
+    <div class="tools-heading">Technology Stack</div>
+    <div class="tools-grid">
+      <span class="tool-chip chip-stream"><span class="chip-dot"></span>Amazon Kinesis Data Streams</span>
+      <span class="tool-chip chip-stream"><span class="chip-dot"></span>AWS Lambda (Consumer)</span>
+      <span class="tool-chip chip-ml"><span class="chip-dot"></span>Amazon SageMaker Real-Time Inference</span>
+      <span class="tool-chip chip-ml"><span class="chip-dot"></span>SageMaker Feature Store</span>
+      <span class="tool-chip chip-data"><span class="chip-dot"></span>Amazon DynamoDB (Feature Cache)</span>
+      <span class="tool-chip chip-data"><span class="chip-dot"></span>Amazon ElastiCache (Redis)</span>
+      <span class="tool-chip chip-ai"><span class="chip-dot"></span>Amazon Bedrock (Chat / LLM)</span>
+      <span class="tool-chip chip-infra"><span class="chip-dot"></span>Amazon CloudFront + API Gateway</span>
+      <span class="tool-chip chip-infra"><span class="chip-dot"></span>AWS CDK (IaC)</span>
+      <span class="tool-chip chip-obs"><span class="chip-dot"></span>Amazon CloudWatch + X-Ray</span>
+    </div>
+  </div>
+
+  <div class="diagram-section">
+    <div class="diagram-heading">Architecture Diagram</div>
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" style="font-family:'DM Sans',sans-serif">
+        <defs>
+          <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <!-- LAYER LABELS -->
+        <text x="20" y="75" font-size="10" fill="#7a776e" font-weight="500" letter-spacing="1" text-anchor="middle" transform="rotate(-90,20,75)">INGESTION</text>
+        <text x="20" y="205" font-size="10" fill="#7a776e" font-weight="500" letter-spacing="1" text-anchor="middle" transform="rotate(-90,20,205)">PROCESSING</text>
+        <text x="20" y="340" font-size="10" fill="#7a776e" font-weight="500" letter-spacing="1" text-anchor="middle" transform="rotate(-90,20,340)">SERVING</text>
+
+        <!-- LANE BACKGROUNDS -->
+        <rect x="40" y="30" width="850" height="100" rx="8" fill="#f3f0ea" stroke="none"/>
+        <rect x="40" y="145" width="850" height="100" rx="8" fill="#e8f4fd" stroke="none"/>
+        <rect x="40" y="260" width="850" height="100" rx="8" fill="#d4ede8" stroke="none"/>
+
+        <!-- ROW 1: Ingestion -->
+        <!-- User Events Box -->
+        <rect x="60" y="55" width="130" height="56" rx="8" fill="#fff" stroke="#b5d4f4" stroke-width="1"/>
+        <text x="125" y="79" font-size="12" font-weight="500" fill="#0c447c" text-anchor="middle">User Events</text>
+        <text x="125" y="95" font-size="10" fill="#7a776e" text-anchor="middle">Click · Cart · Purchase</text>
+
+        <!-- Kinesis -->
+        <rect x="240" y="55" width="140" height="56" rx="8" fill="#fff" stroke="#b5d4f4" stroke-width="1"/>
+        <text x="310" y="79" font-size="12" font-weight="500" fill="#0c447c" text-anchor="middle">Kinesis Streams</text>
+        <text x="310" y="95" font-size="10" fill="#7a776e" text-anchor="middle">Sharded event bus</text>
+
+        <!-- S3 Raw -->
+        <rect x="440" y="55" width="130" height="56" rx="8" fill="#fff" stroke="#b5d4f4" stroke-width="1"/>
+        <text x="505" y="79" font-size="12" font-weight="500" fill="#0c447c" text-anchor="middle">S3 Raw Lake</text>
+        <text x="505" y="95" font-size="10" fill="#7a776e" text-anchor="middle">Cold storage / replay</text>
+
+        <!-- Arrows row 1 -->
+        <line x1="190" y1="83" x2="238" y2="83" stroke="#378add" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <line x1="380" y1="83" x2="438" y2="83" stroke="#378add" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+        <!-- ROW 2: Processing -->
+        <!-- Lambda Consumer -->
+        <rect x="60" y="168" width="140" height="56" rx="8" fill="#fff" stroke="#b5d4f4" stroke-width="1"/>
+        <text x="130" y="192" font-size="12" font-weight="500" fill="#0c447c" text-anchor="middle">Lambda Consumer</text>
+        <text x="130" y="208" font-size="10" fill="#7a776e" text-anchor="middle">Enrichment + routing</text>
+
+        <!-- Feature Store -->
+        <rect x="255" y="168" width="150" height="56" rx="8" fill="#fff" stroke="#afa9ec" stroke-width="1"/>
+        <text x="330" y="192" font-size="12" font-weight="500" fill="#3c3489" text-anchor="middle">Feature Store</text>
+        <text x="330" y="208" font-size="10" fill="#7a776e" text-anchor="middle">SageMaker + DynamoDB</text>
+
+        <!-- Redis Cache -->
+        <rect x="460" y="168" width="130" height="56" rx="8" fill="#fff" stroke="#afa9ec" stroke-width="1"/>
+        <text x="525" y="192" font-size="12" font-weight="500" fill="#3c3489" text-anchor="middle">ElastiCache</text>
+        <text x="525" y="208" font-size="10" fill="#7a776e" text-anchor="middle">Redis session cache</text>
+
+        <!-- SageMaker -->
+        <rect x="648" y="168" width="150" height="56" rx="8" fill="#fff" stroke="#afa9ec" stroke-width="1"/>
+        <text x="723" y="192" font-size="12" font-weight="500" fill="#3c3489" text-anchor="middle">SageMaker Endpoint</text>
+        <text x="723" y="208" font-size="10" fill="#7a776e" text-anchor="middle">Ranking model inference</text>
+
+        <!-- Kinesis → Lambda (vertical) -->
+        <line x1="310" y1="111" x2="310" y2="148" stroke="#378add" stroke-width="1.5" marker-end="url(#arr1)" stroke-dasharray="4 3"/>
+        <line x1="182" y1="148" x2="182" y2="111" stroke="#378add" stroke-width="1.5" marker-end="url(#arr1)" stroke-dasharray="4 3"/>
+
+        <!-- Processing arrows -->
+        <line x1="200" y1="196" x2="253" y2="196" stroke="#7f77dd" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <line x1="405" y1="196" x2="458" y2="196" stroke="#7f77dd" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <line x1="590" y1="196" x2="646" y2="196" stroke="#7f77dd" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+        <!-- ROW 3: Serving -->
+        <!-- API Gateway -->
+        <rect x="60" y="283" width="140" height="56" rx="8" fill="#fff" stroke="#5dcaa5" stroke-width="1"/>
+        <text x="130" y="307" font-size="12" font-weight="500" fill="#085041" text-anchor="middle">API Gateway</text>
+        <text x="130" y="323" font-size="10" fill="#7a776e" text-anchor="middle">REST + WebSocket</text>
+
+        <!-- Bedrock Chat -->
+        <rect x="255" y="283" width="150" height="56" rx="8" fill="#fff" stroke="#c0dd97" stroke-width="1"/>
+        <text x="330" y="307" font-size="12" font-weight="500" fill="#27500a" text-anchor="middle">Amazon Bedrock</text>
+        <text x="330" y="323" font-size="10" fill="#7a776e" text-anchor="middle">Streaming chat / LLM</text>
+
+        <!-- CloudFront -->
+        <rect x="460" y="283" width="130" height="56" rx="8" fill="#fff" stroke="#5dcaa5" stroke-width="1"/>
+        <text x="525" y="307" font-size="12" font-weight="500" fill="#085041" text-anchor="middle">CloudFront CDN</text>
+        <text x="525" y="323" font-size="10" fill="#7a776e" text-anchor="middle">Global edge delivery</text>
+
+        <!-- Storefronts -->
+        <rect x="650" y="283" width="150" height="56" rx="8" fill="#fff" stroke="#5dcaa5" stroke-width="1"/>
+        <text x="725" y="307" font-size="12" font-weight="500" fill="#085041" text-anchor="middle">Storefront / App</text>
+        <text x="725" y="323" font-size="10" fill="#7a776e" text-anchor="middle">React · Mobile · PWA</text>
+
+        <!-- ML → API Gateway (vertical) -->
+        <line x1="723" y1="224" x2="723" y2="262" stroke="#639922" stroke-width="1.5" marker-end="url(#arr1)" stroke-dasharray="4 3"/>
+        <line x1="130" y1="262" x2="130" y2="224" stroke="#378add" stroke-width="1.5" marker-end="url(#arr1)" stroke-dasharray="4 3"/>
+
+        <!-- Serving arrows -->
+        <line x1="200" y1="311" x2="253" y2="311" stroke="#1d9e75" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <line x1="405" y1="311" x2="458" y2="311" stroke="#1d9e75" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <line x1="590" y1="311" x2="648" y2="311" stroke="#1d9e75" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+        <!-- CW Badge -->
+        <rect x="800" y="55" width="80" height="40" rx="6" fill="#faeeda" stroke="#fac775" stroke-width="0.8"/>
+        <text x="840" y="71" font-size="10" font-weight="500" fill="#633806" text-anchor="middle">CloudWatch</text>
+        <text x="840" y="85" font-size="10" fill="#854f0b" text-anchor="middle">+ X-Ray</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 2
+════════════════════════════════════════════════ -->
+<section class="project-section" id="p2">
+  <div class="section-header">
+    <div class="project-number">02</div>
+    <div class="section-title-block">
+      <div class="project-tag" style="color: var(--teal);">
+        <span class="tag-dot" style="background:var(--teal)"></span>
+        Personalization · Streaming · ML
+      </div>
+      <h2>Real-Time Content<br>Personalization Engine</h2>
+      <p class="project-subtitle">Event-driven system for dynamic website, email &amp; ad content based on live user behavior</p>
+    </div>
+  </div>
+
+  <div class="ps-grid">
+    <div class="ps-card problem-card">
+      <div class="ps-label">Problem</div>
+      <p>Marketing teams deliver uniform content experiences across channels — the same hero banner, email copy, and ad creative regardless of each user's real-time browsing stage, segment membership, or declared intent — leading to low engagement and inefficient ad spend.</p>
+    </div>
+    <div class="ps-card solution-card">
+      <div class="ps-label">Solution</div>
+      <p>A unified behavioral event pipeline streams live signals into a managed feature platform. Per-user segment membership is recomputed in near-real-time and pushed to a decisioning API consumed by web, email (via ESP webhooks), and programmatic ad platforms to render fully personalized content variants.</p>
+    </div>
+  </div>
+
+  <div class="responsibility-band">
+    <div class="resp-icon">◈</div>
+    <div class="resp-content">
+      <div class="resp-label">Architect Responsibilities</div>
+      <div class="resp-text">Led multi-channel integration design across web CMS (Contentful), ESP (Braze), and DSP (Google DV360); architected the behavioral event schema and governed data quality contracts using dbt + Great Expectations; designed Pub/Sub fan-out topology on GCP; defined segment refresh SLAs and cache invalidation strategy; produced ADRs justifying Vertex AI Feature Store over self-managed Redis for compliance and auditability.</div>
+    </div>
+  </div>
+
+  <div class="metrics-row">
+    <div class="metric-card"><div class="metric-value" style="color:var(--teal);">&lt;2s</div><div class="metric-label">Segment recomputation latency</div></div>
+    <div class="metric-card"><div class="metric-value" style="color:var(--blue);">+41%</div><div class="metric-label">Email open rate improvement</div></div>
+    <div class="metric-card"><div class="metric-value" style="color:var(--gold);">3 channels</div><div class="metric-label">Web · Email · Display Ads</div></div>
+  </div>
+
+  <div class="tools-section">
+    <div class="tools-heading">Technology Stack</div>
+    <div class="tools-grid">
+      <span class="tool-chip chip-stream"><span class="chip-dot"></span>Google Cloud Pub/Sub</span>
+      <span class="tool-chip chip-stream"><span class="chip-dot"></span>Dataflow (Apache Beam)</span>
+      <span class="tool-chip chip-ml"><span class="chip-dot"></span>Vertex AI Feature Store</span>
+      <span class="tool-chip chip-ml"><span class="chip-dot"></span>Vertex AI Predictions</span>
+      <span class="tool-chip chip-data"><span class="chip-dot"></span>BigQuery (Analytics Warehouse)</span>
+      <span class="tool-chip chip-data"><span class="chip-dot"></span>dbt + Great Expectations</span>
+      <span class="tool-chip chip-ai"><span class="chip-dot"></span>Contentful (Headless CMS)</span>
+      <span class="tool-chip chip-ai"><span class="chip-dot"></span>Braze (ESP + CDP)</span>
+      <span class="tool-chip chip-infra"><span class="chip-dot"></span>Apigee API Gateway</span>
+      <span class="tool-chip chip-infra"><span class="chip-dot"></span>Terraform (IaC)</span>
+      <span class="tool-chip chip-obs"><span class="chip-dot"></span>Google Cloud Monitoring</span>
+    </div>
+  </div>
+
+  <div class="diagram-section">
+    <div class="diagram-heading">Architecture Diagram</div>
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg" style="font-family:'DM Sans',sans-serif">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <!-- CHANNELS INPUT (left column) -->
+        <rect x="30" y="30" width="110" height="44" rx="7" fill="#e1f5ee" stroke="#5dcaa5" stroke-width="1"/>
+        <text x="85" y="48" font-size="11" font-weight="500" fill="#085041" text-anchor="middle">Website</text>
+        <text x="85" y="64" font-size="10" fill="#0f6e56" text-anchor="middle">JS Beacon</text>
+
+        <rect x="30" y="90" width="110" height="44" rx="7" fill="#e1f5ee" stroke="#5dcaa5" stroke-width="1"/>
+        <text x="85" y="108" font-size="11" font-weight="500" fill="#085041" text-anchor="middle">Mobile App</text>
+        <text x="85" y="124" font-size="10" fill="#0f6e56" text-anchor="middle">SDK Events</text>
+
+        <rect x="30" y="150" width="110" height="44" rx="7" fill="#e1f5ee" stroke="#5dcaa5" stroke-width="1"/>
+        <text x="85" y="168" font-size="11" font-weight="500" fill="#085041" text-anchor="middle">Email Clicks</text>
+        <text x="85" y="184" font-size="10" fill="#0f6e56" text-anchor="middle">Braze Webhooks</text>
+
+        <!-- ARROWS → PubSub -->
+        <line x1="140" y1="52" x2="208" y2="100" stroke="#1d9e75" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="140" y1="112" x2="208" y2="112" stroke="#1d9e75" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="140" y1="172" x2="208" y2="125" stroke="#1d9e75" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+        <!-- PUB/SUB -->
+        <rect x="208" y="68" width="140" height="86" rx="10" fill="#fff" stroke="#5dcaa5" stroke-width="1.5"/>
+        <text x="278" y="100" font-size="12" font-weight="500" fill="#085041" text-anchor="middle">Cloud Pub/Sub</text>
+        <text x="278" y="116" font-size="10" fill="#7a776e" text-anchor="middle">Fan-out message bus</text>
+        <text x="278" y="132" font-size="10" fill="#0f6e56" text-anchor="middle">3 subscriber topics</text>
+
+        <!-- DATAFLOW -->
+        <rect x="400" y="30" width="140" height="56" rx="8" fill="#fff" stroke="#9fe1cb" stroke-width="1"/>
+        <text x="470" y="54" font-size="12" font-weight="500" fill="#085041" text-anchor="middle">Dataflow</text>
+        <text x="470" y="70" font-size="10" fill="#7a776e" text-anchor="middle">Apache Beam pipeline</text>
+
+        <!-- VERTEX AI FEATURE STORE -->
+        <rect x="400" y="107" width="140" height="56" rx="8" fill="#fff" stroke="#afa9ec" stroke-width="1"/>
+        <text x="470" y="131" font-size="12" font-weight="500" fill="#3c3489" text-anchor="middle">Vertex Feature Store</text>
+        <text x="470" y="147" font-size="10" fill="#7a776e" text-anchor="middle">User feature vectors</text>
+
+        <!-- BIGQUERY -->
+        <rect x="400" y="184" width="140" height="56" rx="8" fill="#fff" stroke="#9fe1cb" stroke-width="1"/>
+        <text x="470" y="208" font-size="12" font-weight="500" fill="#085041" text-anchor="middle">BigQuery</text>
+        <text x="470" y="224" font-size="10" fill="#7a776e" text-anchor="middle">Analytics + training</text>
+
+        <!-- ARROWS pubsub → midlayer -->
+        <line x1="348" y1="95" x2="398" y2="58" stroke="#1d9e75" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="348" y1="112" x2="398" y2="135" stroke="#1d9e75" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="348" y1="128" x2="398" y2="212" stroke="#1d9e75" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+        <!-- VERTEX AI PREDICTIONS -->
+        <rect x="600" y="68" width="150" height="56" rx="8" fill="#fff" stroke="#afa9ec" stroke-width="1"/>
+        <text x="675" y="92" font-size="12" font-weight="500" fill="#3c3489" text-anchor="middle">Vertex AI Predictions</text>
+        <text x="675" y="108" font-size="10" fill="#7a776e" text-anchor="middle">Segment classification</text>
+
+        <!-- APIGEE -->
+        <rect x="600" y="145" width="150" height="56" rx="8" fill="#fff" stroke="#5dcaa5" stroke-width="1"/>
+        <text x="675" y="169" font-size="12" font-weight="500" fill="#085041" text-anchor="middle">Apigee Decisioning</text>
+        <text x="675" y="185" font-size="10" fill="#7a776e" text-anchor="middle">Content variant API</text>
+
+        <!-- ARROWS midlayer → right -->
+        <line x1="540" y1="58" x2="598" y2="88" stroke="#7f77dd" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="540" y1="135" x2="598" y2="162" stroke="#7f77dd" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="675" y1="124" x2="675" y2="143" stroke="#7f77dd" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+        <!-- OUTPUT CHANNELS (rightmost) -->
+        <rect x="808" y="30" width="82" height="36" rx="6" fill="#f3f0ea" stroke="#b4b2a9" stroke-width="0.8"/>
+        <text x="849" y="52" font-size="11" font-weight="500" fill="#3a3832" text-anchor="middle">Web CMS</text>
+
+        <rect x="808" y="80" width="82" height="36" rx="6" fill="#f3f0ea" stroke="#b4b2a9" stroke-width="0.8"/>
+        <text x="849" y="102" font-size="11" font-weight="500" fill="#3a3832" text-anchor="middle">Braze ESP</text>
+
+        <rect x="808" y="130" width="82" height="36" rx="6" fill="#f3f0ea" stroke="#b4b2a9" stroke-width="0.8"/>
+        <text x="849" y="152" font-size="11" font-weight="500" fill="#3a3832" text-anchor="middle">DV360 DSP</text>
+
+        <!-- Apigee → Outputs -->
+        <line x1="750" y1="162" x2="806" y2="48" stroke="#1d9e75" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="750" y1="170" x2="806" y2="98" stroke="#1d9e75" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="750" y1="178" x2="806" y2="148" stroke="#1d9e75" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+        <!-- dbt badge -->
+        <rect x="420" y="260" width="100" height="36" rx="6" fill="#faeeda" stroke="#fac775" stroke-width="0.8"/>
+        <text x="470" y="278" font-size="10" font-weight="500" fill="#633806" text-anchor="middle">dbt + Great</text>
+        <text x="470" y="290" font-size="10" fill="#854f0b" text-anchor="middle">Expectations</text>
+        <line x1="470" y1="240" x2="470" y2="258" stroke="#d4a848" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#arr2)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 3
+════════════════════════════════════════════════ -->
+<section class="project-section" id="p3">
+  <div class="section-header">
+    <div class="project-number">03</div>
+    <div class="section-title-block">
+      <div class="project-tag" style="color: var(--gold);">
+        <span class="tag-dot" style="background:var(--gold)"></span>
+        AI · Lead Gen · Compliance
+      </div>
+      <h2>AI Sales Lead Generation &amp;<br>Personalized Outreach Pipeline</h2>
+      <p class="project-subtitle">Inspired by Sennu AI — multi-step workflow for sourcing leads, enriching data &amp; generating compliant sequences</p>
+    </div>
+  </div>
+
+  <div class="ps-grid">
+    <div class="ps-card problem-card">
+      <div class="ps-label">Problem</div>
+      <p>Sales teams manually research prospects, copy-paste contact data across tools, and send generic email/LinkedIn sequences at low volume. The process is time-intensive, inconsistent, and produces outreach that doesn't reflect account-specific context — resulting in low reply rates and CRM data debt.</p>
+    </div>
+    <div class="ps-card solution-card">
+      <div class="ps-label">Solution</div>
+      <p>An AI-orchestrated multi-agent pipeline automatically sources ICPs from LinkedIn and intent data providers, enriches records via third-party APIs, applies GDPR/CAN-SPAM compliance gates, then generates highly personalised email and LinkedIn sequences using LLM chains grounded in account firmographics and technographic signals.</p>
+    </div>
+  </div>
+
+  <div class="responsibility-band">
+    <div class="resp-icon">◈</div>
+    <div class="resp-content">
+      <div class="resp-label">Architect Responsibilities</div>
+      <div class="resp-text">Designed the multi-agent orchestration topology using AWS Step Functions and LangChain; selected enrichment vendors (Apollo.io, Clearbit) and defined API rate-limit handling strategy; built the compliance gate as a reusable Lambda layer enforcing GDPR / CAN-SPAM rules with suppression list lookups; architected the human-in-the-loop review queue with SQS + approval webhooks; established prompt versioning and evaluation harness for sequence quality governance.</div>
+    </div>
+  </div>
+
+  <div class="metrics-row">
+    <div class="metric-card"><div class="metric-value" style="color:var(--gold);">500+</div><div class="metric-label">Leads enriched / hour</div></div>
+    <div class="metric-card"><div class="metric-value" style="color:var(--teal);">+28%</div><div class="metric-label">Reply rate vs generic templates</div></div>
+    <div class="metric-card"><div class="metric-value" style="color:var(--coral);">100%</div><div class="metric-label">GDPR / CAN-SPAM gate coverage</div></div>
+  </div>
+
+  <div class="tools-section">
+    <div class="tools-heading">Technology Stack</div>
+    <div class="tools-grid">
+      <span class="tool-chip chip-ai"><span class="chip-dot"></span>AWS Step Functions (Orchestration)</span>
+      <span class="tool-chip chip-ai"><span class="chip-dot"></span>LangChain (LLM Chains)</span>
+      <span class="tool-chip chip-ai"><span class="chip-dot"></span>Amazon Bedrock (Claude 3)</span>
+      <span class="tool-chip chip-data"><span class="chip-dot"></span>Apollo.io + Clearbit (Enrichment)</span>
+      <span class="tool-chip chip-data"><span class="chip-dot"></span>LinkedIn Sales Navigator API</span>
+      <span class="tool-chip chip-stream"><span class="chip-dot"></span>Amazon SQS (HITL Queue)</span>
+      <span class="tool-chip chip-ml"><span class="chip-dot"></span>Pinecone (Vector RAG Context)</span>
+      <span class="tool-chip chip-infra"><span class="chip-dot"></span>Salesforce CRM API (Write-back)</span>
+      <span class="tool-chip chip-infra"><span class="chip-dot"></span>Outreach.io / Salesloft</span>
+      <span class="tool-chip chip-obs"><span class="chip-dot"></span>Compliance Lambda Layer (GDPR)</span>
+    </div>
+  </div>
+
+  <div class="diagram-section">
+    <div class="diagram-heading">Architecture Diagram — Multi-Agent Pipeline</div>
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" style="font-family:'DM Sans',sans-serif">
+        <defs>
+          <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <!-- PIPELINE STEPS (top row) -->
+        <!-- Step 1: ICP Sourcing -->
+        <rect x="30" y="50" width="130" height="64" rx="9" fill="#faf8f4" stroke="#d4a848" stroke-width="1.5"/>
+        <text x="95" y="74" font-size="11" font-weight="500" fill="#633806" text-anchor="middle">① ICP Sourcing</text>
+        <text x="95" y="90" font-size="10" fill="#854f0b" text-anchor="middle">LinkedIn SN</text>
+        <text x="95" y="104" font-size="10" fill="#854f0b" text-anchor="middle">Intent Signals</text>
+
+        <!-- Step 2: Enrichment -->
+        <rect x="200" y="50" width="130" height="64" rx="9" fill="#faf8f4" stroke="#d4a848" stroke-width="1.5"/>
+        <text x="265" y="74" font-size="11" font-weight="500" fill="#633806" text-anchor="middle">② Enrichment</text>
+        <text x="265" y="90" font-size="10" fill="#854f0b" text-anchor="middle">Apollo · Clearbit</text>
+        <text x="265" y="104" font-size="10" fill="#854f0b" text-anchor="middle">Techno + Firmographic</text>
+
+        <!-- Step 3: Compliance Gate -->
+        <rect x="370" y="50" width="130" height="64" rx="9" fill="#f5ddd8" stroke="#c0452a" stroke-width="1.5"/>
+        <text x="435" y="74" font-size="11" font-weight="500" fill="#4a1b0c" text-anchor="middle">③ Compliance Gate</text>
+        <text x="435" y="90" font-size="10" fill="#993c1d" text-anchor="middle">GDPR · CAN-SPAM</text>
+        <text x="435" y="104" font-size="10" fill="#993c1d" text-anchor="middle">Suppression check</text>
+
+        <!-- Step 4: LLM Sequence Gen -->
+        <rect x="540" y="50" width="140" height="64" rx="9" fill="#ede5fa" stroke="#afa9ec" stroke-width="1.5"/>
+        <text x="610" y="74" font-size="11" font-weight="500" fill="#26215c" text-anchor="middle">④ Sequence Gen</text>
+        <text x="610" y="90" font-size="10" fill="#534ab7" text-anchor="middle">LangChain + Claude 3</text>
+        <text x="610" y="104" font-size="10" fill="#534ab7" text-anchor="middle">RAG via Pinecone</text>
+
+        <!-- Step 5: HITL Review -->
+        <rect x="720" y="50" width="130" height="64" rx="9" fill="#faf8f4" stroke="#d4a848" stroke-width="1.5"/>
+        <text x="785" y="74" font-size="11" font-weight="500" fill="#633806" text-anchor="middle">⑤ HITL Review</text>
+        <text x="785" y="90" font-size="10" fill="#854f0b" text-anchor="middle">SQS Approval</text>
+        <text x="785" y="104" font-size="10" fill="#854f0b" text-anchor="middle">Queue + Webhook</text>
+
+        <!-- Pipeline arrows -->
+        <line x1="160" y1="82" x2="198" y2="82" stroke="#d4a848" stroke-width="2" marker-end="url(#arr3)"/>
+        <line x1="330" y1="82" x2="368" y2="82" stroke="#d4a848" stroke-width="2" marker-end="url(#arr3)"/>
+        <line x1="500" y1="82" x2="538" y2="82" stroke="#7f77dd" stroke-width="2" marker-end="url(#arr3)"/>
+        <line x1="680" y1="82" x2="718" y2="82" stroke="#d4a848" stroke-width="2" marker-end="url(#arr3)"/>
+
+        <!-- Step Functions wrapper -->
+        <rect x="20" y="30" width="860" height="100" rx="12" fill="none" stroke="#d4a848" stroke-width="0.8" stroke-dasharray="6 4"/>
+        <text x="30" y="24" font-size="10" fill="#854f0b" font-weight="500">AWS Step Functions — State Machine Orchestration</text>
+
+        <!-- OUTPUT ROW -->
+        <!-- CRM Writeback -->
+        <rect x="150" y="210" width="140" height="52" rx="8" fill="#fff" stroke="#b4b2a9" stroke-width="1"/>
+        <text x="220" y="232" font-size="12" font-weight="500" fill="#3a3832" text-anchor="middle">Salesforce CRM</text>
+        <text x="220" y="248" font-size="10" fill="#7a776e" text-anchor="middle">Lead write-back + score</text>
+
+        <!-- SEQ Platform -->
+        <rect x="380" y="210" width="150" height="52" rx="8" fill="#fff" stroke="#b4b2a9" stroke-width="1"/>
+        <text x="455" y="232" font-size="12" font-weight="500" fill="#3a3832" text-anchor="middle">Outreach.io</text>
+        <text x="455" y="248" font-size="10" fill="#7a776e" text-anchor="middle">Email + LinkedIn seq.</text>
+
+        <!-- Analytics -->
+        <rect x="620" y="210" width="140" height="52" rx="8" fill="#fff" stroke="#b4b2a9" stroke-width="1"/>
+        <text x="690" y="232" font-size="12" font-weight="500" fill="#3a3832" text-anchor="middle">Reply Analytics</text>
+        <text x="690" y="248" font-size="10" fill="#7a776e" text-anchor="middle">Intent scoring loop</text>
+
+        <!-- HITL → Outputs -->
+        <line x1="785" y1="114" x2="785" y2="190" stroke="#d4a848" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr3)"/>
+        <line x1="785" y1="190" x2="700" y2="208" stroke="#d4a848" stroke-width="1.5" marker-end="url(#arr3)"/>
+        <line x1="785" y1="190" x2="455" y2="208" stroke="#7f77dd" stroke-width="1.5" marker-end="url(#arr3)"/>
+        <line x1="785" y1="190" x2="220" y2="208" stroke="#1d9e75" stroke-width="1.5" marker-end="url(#arr3)"/>
+
+        <!-- Rejection path back -->
+        <path d="M435 114 Q435 170 265 170 Q200 170 200 140" fill="none" stroke="#c0452a" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr3)"/>
+        <text x="330" y="168" font-size="10" fill="#993c1d" text-anchor="middle">Rejected → Re-enrichment</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PROJECT 4
+════════════════════════════════════════════════ -->
+<section class="project-section" id="p4">
+  <div class="section-header">
+    <div class="project-number">04</div>
+    <div class="section-title-block">
+      <div class="project-tag" style="color: var(--coral);">
+        <span class="tag-dot" style="background:var(--coral)"></span>
+        Observability · SLOs · Compliance
+      </div>
+      <h2>End-to-End Observability &amp;<br>Alerting Dashboard for Marketing Workloads</h2>
+      <p class="project-subtitle">Centralized monitoring layer tracking latency, cost, accuracy &amp; compliance across all marketing pipelines</p>
+    </div>
+  </div>
+
+  <div class="ps-grid">
+    <div class="ps-card problem-card">
+      <div class="ps-label">Problem</div>
+      <p>Marketing engineering teams operating multiple ML pipelines lack a unified observability layer — incidents are siloed to individual service dashboards, SLO breaches are detected reactively, ML model drift goes unnoticed until business KPIs degrade, and cloud cost attribution per pipeline is opaque.</p>
+    </div>
+    <div class="ps-card solution-card">
+      <div class="ps-label">Solution</div>
+      <p>A centralized observability platform aggregates structured logs, metrics, and traces from all marketing pipelines into a single control plane. Custom SLO dashboards track pipeline latency, model accuracy drift, GDPR compliance posture, and per-pipeline cloud cost — with intelligent alert routing via PagerDuty and Slack.</p>
+    </div>
+  </div>
+
+  <div class="responsibility-band">
+    <div class="resp-icon">◈</div>
+    <div class="resp-content">
+      <div class="resp-label">Architect Responsibilities</div>
+      <div class="resp-text">Designed the telemetry collection strategy using OpenTelemetry SDK instrumentation across all pipeline services; established the Grafana + Prometheus + Loki stack on a dedicated observability account (AWS Organizations); defined SLO budgets and burn-rate alert policies; built ML model monitoring using Evidently AI for drift detection with auto-retraining triggers; authored the cost attribution model tagging convention and integrated AWS Cost Explorer APIs into the central dashboard.</div>
+    </div>
+  </div>
+
+  <div class="metrics-row">
+    <div class="metric-card"><div class="metric-value" style="color:var(--coral);">4 pillars</div><div class="metric-label">Latency · Cost · Accuracy · Compliance</div></div>
+    <div class="metric-card"><div class="metric-value" style="color:var(--blue);">&lt;3min</div><div class="metric-label">Mean time to alert (MTTA)</div></div>
+    <div class="metric-card"><div class="metric-value" style="color:var(--teal);">100%</div><div class="metric-label">Pipeline SLO coverage</div></div>
+  </div>
+
+  <div class="tools-section">
+    <div class="tools-heading">Technology Stack</div>
+    <div class="tools-grid">
+      <span class="tool-chip chip-obs"><span class="chip-dot"></span>OpenTelemetry (OTLP)</span>
+      <span class="tool-chip chip-obs"><span class="chip-dot"></span>Grafana (Dashboards + Alerting)</span>
+      <span class="tool-chip chip-obs"><span class="chip-dot"></span>Prometheus (Metrics)</span>
+      <span class="tool-chip chip-obs"><span class="chip-dot"></span>Loki (Log Aggregation)</span>
+      <span class="tool-chip chip-obs"><span class="chip-dot"></span>Tempo (Distributed Tracing)</span>
+      <span class="tool-chip chip-ml"><span class="chip-dot"></span>Evidently AI (Drift Detection)</span>
+      <span class="tool-chip chip-data"><span class="chip-dot"></span>AWS Cost Explorer API</span>
+      <span class="tool-chip chip-infra"><span class="chip-dot"></span>PagerDuty (Incident Routing)</span>
+      <span class="tool-chip chip-stream"><span class="chip-dot"></span>Slack Alerting Webhooks</span>
+      <span class="tool-chip chip-infra"><span class="chip-dot"></span>AWS Organizations (Obs. Account)</span>
+    </div>
+  </div>
+
+  <div class="diagram-section">
+    <div class="diagram-heading">Architecture Diagram — Centralized Observability Layer</div>
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg" style="font-family:'DM Sans',sans-serif">
+        <defs>
+          <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+
+        <!-- SOURCE PIPELINES (left) -->
+        <rect x="20" y="20" width="150" height="320" rx="10" fill="#faf8f4" stroke="#b4b2a9" stroke-width="0.8"/>
+        <text x="95" y="40" font-size="10" font-weight="500" fill="#3a3832" text-anchor="middle" letter-spacing="1">SOURCE PIPELINES</text>
+
+        <rect x="34" y="52" width="120" height="36" rx="6" fill="#e8f4fd" stroke="#b5d4f4" stroke-width="0.8"/>
+        <text x="94" y="74" font-size="11" font-weight="500" fill="#0c447c" text-anchor="middle">E-Commerce Engine</text>
+
+        <rect x="34" y="102" width="120" height="36" rx="6" fill="#d4ede8" stroke="#5dcaa5" stroke-width="0.8"/>
+        <text x="94" y="124" font-size="11" font-weight="500" fill="#085041" text-anchor="middle">Content Personalization</text>
+
+        <rect x="34" y="152" width="120" height="36" rx="6" fill="#ede5fa" stroke="#afa9ec" stroke-width="0.8"/>
+        <text x="94" y="174" font-size="11" font-weight="500" fill="#26215c" text-anchor="middle">Sales Outreach Pipeline</text>
+
+        <rect x="34" y="202" width="120" height="36" rx="6" fill="#f5ecd4" stroke="#fac775" stroke-width="0.8"/>
+        <text x="94" y="224" font-size="11" font-weight="500" fill="#412402" text-anchor="middle">Ad Bidding Workloads</text>
+
+        <!-- OTel label -->
+        <text x="95" y="270" font-size="10" fill="#854f0b" text-anchor="middle" letter-spacing="0.5">OTel SDK Instrumented</text>
+        <text x="95" y="284" font-size="10" fill="#7a776e" text-anchor="middle">Logs · Metrics · Traces</text>
+
+        <!-- ARROWS → OTel Collector -->
+        <line x1="170" y1="70"  x2="220" y2="160" stroke="#888780" stroke-width="1.2" marker-end="url(#arr4)"/>
+        <line x1="170" y1="120" x2="220" y2="165" stroke="#888780" stroke-width="1.2" marker-end="url(#arr4)"/>
+        <line x1="170" y1="170" x2="220" y2="172" stroke="#888780" stroke-width="1.2" marker-end="url(#arr4)"/>
+        <line x1="170" y1="220" x2="220" y2="180" stroke="#888780" stroke-width="1.2" marker-end="url(#arr4)"/>
+
+        <!-- OTel COLLECTOR -->
+        <rect x="220" y="130" width="140" height="76" rx="10" fill="#fff" stroke="#c0452a" stroke-width="1.5"/>
+        <text x="290" y="158" font-size="12" font-weight="500" fill="#4a1b0c" text-anchor="middle">OTel Collector</text>
+        <text x="290" y="174" font-size="10" fill="#7a776e" text-anchor="middle">OTLP ingestion</text>
+        <text x="290" y="188" font-size="10" fill="#993c1d" text-anchor="middle">Routing + batching</text>
+
+        <!-- BACKENDS (middle) -->
+        <rect x="420" y="50"  width="130" height="52" rx="8" fill="#fff" stroke="#f0997b" stroke-width="1"/>
+        <text x="485" y="72" font-size="12" font-weight="500" fill="#4a1b0c" text-anchor="middle">Prometheus</text>
+        <text x="485" y="88" font-size="10" fill="#7a776e" text-anchor="middle">Metrics + SLOs</text>
+
+        <rect x="420" y="120" width="130" height="52" rx="8" fill="#fff" stroke="#f0997b" stroke-width="1"/>
+        <text x="485" y="142" font-size="12" font-weight="500" fill="#4a1b0c" text-anchor="middle">Loki</text>
+        <text x="485" y="158" font-size="10" fill="#7a776e" text-anchor="middle">Log aggregation</text>
+
+        <rect x="420" y="190" width="130" height="52" rx="8" fill="#fff" stroke="#f0997b" stroke-width="1"/>
+        <text x="485" y="212" font-size="12" font-weight="500" fill="#4a1b0c" text-anchor="middle">Tempo</text>
+        <text x="485" y="228" font-size="10" fill="#7a776e" text-anchor="middle">Distributed traces</text>
+
+        <rect x="420" y="260" width="130" height="52" rx="8" fill="#fff" stroke="#afa9ec" stroke-width="1"/>
+        <text x="485" y="282" font-size="12" font-weight="500" fill="#3c3489" text-anchor="middle">Evidently AI</text>
+        <text x="485" y="298" font-size="10" fill="#7a776e" text-anchor="middle">Model drift detection</text>
+
+        <!-- OTel → Backends -->
+        <line x1="360" y1="158" x2="418" y2="76"  stroke="#c0452a" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <line x1="360" y1="165" x2="418" y2="146" stroke="#c0452a" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <line x1="360" y1="172" x2="418" y2="216" stroke="#c0452a" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <line x1="360" y1="178" x2="418" y2="286" stroke="#7f77dd" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr4)"/>
+
+        <!-- GRAFANA -->
+        <rect x="620" y="120" width="130" height="76" rx="10" fill="#fff" stroke="#c0452a" stroke-width="2"/>
+        <text x="685" y="148" font-size="12" font-weight="500" fill="#4a1b0c" text-anchor="middle">Grafana</text>
+        <text x="685" y="164" font-size="10" fill="#7a776e" text-anchor="middle">Unified dashboards</text>
+        <text x="685" y="180" font-size="10" fill="#993c1d" text-anchor="middle">SLO + Burn-rate alerts</text>
+
+        <!-- Backends → Grafana -->
+        <line x1="550" y1="76"  x2="618" y2="140" stroke="#d85a30" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <line x1="550" y1="146" x2="618" y2="155" stroke="#d85a30" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <line x1="550" y1="216" x2="618" y2="168" stroke="#d85a30" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+        <!-- ALERT DESTINATIONS -->
+        <rect x="808" y="80"  width="80" height="38" rx="7" fill="#f5ddd8" stroke="#d85a30" stroke-width="0.8"/>
+        <text x="848" y="103" font-size="11" font-weight="500" fill="#4a1b0c" text-anchor="middle">PagerDuty</text>
+
+        <rect x="808" y="134" width="80" height="38" rx="7" fill="#f5ddd8" stroke="#d85a30" stroke-width="0.8"/>
+        <text x="848" y="157" font-size="11" font-weight="500" fill="#4a1b0c" text-anchor="middle">Slack Alerts</text>
+
+        <rect x="808" y="188" width="80" height="38" rx="7" fill="#faeeda" stroke="#fac775" stroke-width="0.8"/>
+        <text x="848" y="211" font-size="11" font-weight="500" fill="#633806" text-anchor="middle">Cost Explorer</text>
+
+        <!-- Grafana → Alerts -->
+        <line x1="750" y1="148" x2="806" y2="99"  stroke="#c0452a" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <line x1="750" y1="158" x2="806" y2="153" stroke="#c0452a" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <line x1="750" y1="168" x2="806" y2="207" stroke="#d4a848" stroke-width="1.5" marker-end="url(#arr4)"/>
+
+        <!-- Cost Explorer annotation -->
+        <text x="680" y="280" font-size="10" fill="#7a776e" text-anchor="middle">AWS Cost Explorer API</text>
+        <text x="680" y="294" font-size="10" fill="#7a776e" text-anchor="middle">Per-pipeline cost attribution</text>
+        <rect x="610" y="268" width="150" height="34" rx="6" fill="#faf8f4" stroke="#d4a848" stroke-width="0.8"/>
+        <text x="685" y="282" font-size="10" fill="#854f0b" text-anchor="middle">Cost Attribution Model</text>
+        <text x="685" y="296" font-size="10" fill="#7a776e" text-anchor="middle">Tag-based allocation</text>
+        <line x1="685" y1="302" x2="848" y2="226" stroke="#d4a848" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#arr4)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p style="margin-bottom:8px;font-size:15px;color:rgba(250,248,244,0.7)">Solutions Cloud Architect · <strong>Marketing Intelligence &amp; AI Systems</strong></p>
+  <p>AWS · GCP · Azure · OpenTelemetry · Streaming Pipelines · ML Serving · Event-Driven Architecture</p>
+</footer>
+
+<script>
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('.project-section');
+  const navItems = document.querySelectorAll('.nav-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navItems.forEach(n => n.classList.remove('active'));
+        const active = document.querySelector(`.nav-item[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.35 });
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
